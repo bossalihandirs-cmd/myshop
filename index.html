@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BARAKA MARKET — Har kuni yangi mahsulotlar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== LOADING SCREEN ===================== -->
+<div id="loadingScreen" class="loading-screen">
+  <div class="loading-inner">
+    <div class="loading-logo">
+      <span class="loading-logo-mark">🌾</span>
+      <span class="loading-logo-text">BARAKA<em>MARKET</em></span>
+    </div>
+    <div class="loading-bar"><span></span></div>
+  </div>
+</div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#home" class="brand">
+      <span class="brand-mark">🌾</span>
+      <span class="brand-text">BARAKA<em>MARKET</em></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#home" class="nav-link active" data-i18n="nav_home">Bosh sahifa</a>
+      <a href="#products" class="nav-link" data-i18n="nav_products">Mahsulotlar</a>
+      <a href="#about" class="nav-link" data-i18n="nav_about">Biz haqimizda</a>
+      <a href="#contact" class="nav-link" data-i18n="nav_contact">Aloqa</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Qidirish..." data-i18n-placeholder="search_placeholder">
+        <button class="icon-btn search-icon" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="lang-switch" id="langSwitch">
+        <button class="lang-btn active" data-lang="uz">UZ</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="Cart">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 8H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="21" r="1.4" fill="currentColor"/><circle cx="18" cy="21" r="1.4" fill="currentColor"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home">
+  <div class="hero-texture"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow" data-i18n="hero_eyebrow">Mahalliy do‘kon &middot; Har kuni yangi</p>
+    <h1 class="hero-title">
+      <span data-i18n="hero_title_1">BARAKA</span><br>
+      <span data-i18n="hero_title_2">MARKET</span>
+    </h1>
+    <p class="hero-sub" data-i18n="hero_sub">Har kuni yangi va sifatli mahsulotlar</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn btn-primary" data-i18n="hero_btn">Xarid qilish</a>
+      <a href="#about" class="btn btn-ghost" data-i18n="hero_btn_secondary">Batafsil</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>500+</strong><span data-i18n="stat_products">mahsulot</span></div>
+      <div class="hero-stat"><strong>24/7</strong><span data-i18n="stat_delivery">yetkazib berish</span></div>
+      <div class="hero-stat"><strong>4.9★</strong><span data-i18n="stat_rating">mijozlar bahosi</span></div>
+    </div>
+  </div>
+  <div class="hero-emoji-cluster" aria-hidden="true">
+    <span style="--d:0">🍞</span><span style="--d:1">🥛</span><span style="--d:2">🍅</span>
+    <span style="--d:3">🧀</span><span style="--d:4">🍇</span><span style="--d:5">🥦</span>
+  </div>
+</section>
+
+<!-- ===================== PRODUCTS ===================== -->
+<section class="products-section" id="products">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="section-eyebrow" data-i18n="products_eyebrow">Do‘kon rastasi</p>
+      <h2 class="section-title" data-i18n="products_title">Mahsulotlar</h2>
+    </div>
+
+    <div class="toolbar">
+      <div class="category-tabs" id="categoryTabs"></div>
+      <div class="sort-box">
+        <label for="sortSelect" data-i18n="sort_label">Narx bo‘yicha:</label>
+        <select id="sortSelect">
+          <option value="default" data-i18n="sort_default">Standart</option>
+          <option value="asc" data-i18n="sort_asc">Arzon → Qimmat</option>
+          <option value="desc" data-i18n="sort_desc">Qimmat → Arzon</option>
+          <option value="rating" data-i18n="sort_rating">Reyting bo‘yicha</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+    <p class="empty-state" id="emptyState" data-i18n="empty_products" hidden>Hech narsa topilmadi. Boshqa so‘z bilan qidiring.</p>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="about-section" id="about">
+  <div class="section-inner about-grid">
+    <div class="about-visual" aria-hidden="true">
+      <div class="about-tag">
+        <span class="about-tag-hole"></span>
+        <strong>100%</strong>
+        <span data-i18n="about_tag">tabiiy</span>
+      </div>
+      <div class="about-emojis">🥕 🍎 🥖 🧈 🍯</div>
+    </div>
+    <div class="about-copy">
+      <p class="section-eyebrow" data-i18n="about_eyebrow">Bizning tariximiz</p>
+      <h2 class="section-title" data-i18n="about_title">Biz haqimizda</h2>
+      <p class="about-text" data-i18n="about_text_1">BARAKA MARKET — bu mahalliy fermerlar va ishonchli yetkazib beruvchilardan har kuni yangi mahsulotlar taqdim etadigan oilaviy do‘kon. Biz sifat va halollikni birinchi o‘ringa qo‘yamiz.</p>
+      <p class="about-text" data-i18n="about_text_2">Har bir mahsulot diqqat bilan tanlanadi, shu sababli siz doim yangi va mazali taomlarni stolingizga qo‘yishingiz mumkin.</p>
+      <div class="about-features">
+        <div class="about-feature">
+          <span class="about-feature-icon">🚚</span>
+          <div>
+            <strong data-i18n="about_f1_title">Tez yetkazib berish</strong>
+            <p data-i18n="about_f1_text">Shahar bo‘ylab 60 daqiqada</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <span class="about-feature-icon">🌿</span>
+          <div>
+            <strong data-i18n="about_f2_title">Yangi mahsulotlar</strong>
+            <p data-i18n="about_f2_text">Har kuni yangilanadigan rasta</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <span class="about-feature-icon">💳</span>
+          <div>
+            <strong data-i18n="about_f3_title">Qulay to‘lov</strong>
+            <p data-i18n="about_f3_text">Naqd yoki karta orqali to‘lov</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="contact-section" id="contact">
+  <div class="section-inner contact-grid">
+    <div class="contact-info">
+      <p class="section-eyebrow" data-i18n="contact_eyebrow">Bog‘lanish</p>
+      <h2 class="section-title" data-i18n="contact_title">Aloqa</h2>
+      <p class="about-text" data-i18n="contact_text">Savollaringiz bormi? Bizga xabar qoldiring — tez orada javob beramiz.</p>
+      <ul class="contact-list">
+        <li>📍 <span data-i18n="contact_address">Toshkent, Chilonzor tumani, 19-uy</span></li>
+        <li>📞 <span>+998 90 123 45 67</span></li>
+        <li>✉️ <span>info@barakamarket.uz</span></li>
+        <li>🕒 <span data-i18n="contact_hours">Har kuni 08:00 — 23:00</span></li>
+      </ul>
+    </div>
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="form-row">
+        <label for="cf-name" data-i18n="form_name">Ism</label>
+        <input type="text" id="cf-name" name="name" required>
+        <span class="form-error" data-i18n="form_error_name">Iltimos, ismingizni kiriting</span>
+      </div>
+      <div class="form-row">
+        <label for="cf-phone" data-i18n="form_phone">Telefon</label>
+        <input type="tel" id="cf-phone" name="phone" placeholder="+998 __ ___ __ __" required>
+        <span class="form-error" data-i18n="form_error_phone">To‘g‘ri telefon raqam kiriting</span>
+      </div>
+      <div class="form-row">
+        <label for="cf-email" data-i18n="form_email">Email</label>
+        <input type="email" id="cf-email" name="email" required>
+        <span class="form-error" data-i18n="form_error_email">To‘g‘ri email kiriting</span>
+      </div>
+      <div class="form-row">
+        <label for="cf-message" data-i18n="form_message">Xabar</label>
+        <textarea id="cf-message" name="message" rows="4" required></textarea>
+        <span class="form-error" data-i18n="form_error_message">Xabar matnini kiriting</span>
+      </div>
+      <button type="submit" class="btn btn-primary" data-i18n="form_send">Yuborish</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="section-inner footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="brand">
+        <span class="brand-mark">🌾</span>
+        <span class="brand-text">BARAKA<em>MARKET</em></span>
+      </a>
+      <p data-i18n="footer_tagline">Har kuni yangi va sifatli mahsulotlar sizning stolingizda.</p>
+      <div class="social-icons">
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="Telegram">✈️</a>
+        <a href="#" aria-label="Facebook">📘</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_links">Tezkor havolalar</h4>
+      <a href="#home" data-i18n="nav_home">Bosh sahifa</a>
+      <a href="#products" data-i18n="nav_products">Mahsulotlar</a>
+      <a href="#about" data-i18n="nav_about">Biz haqimizda</a>
+      <a href="#contact" data-i18n="nav_contact">Aloqa</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_contact">Aloqa</h4>
+      <span>📍 <span data-i18n="contact_address">Toshkent, Chilonzor tumani, 19-uy</span></span>
+      <span>📞 +998 90 123 45 67</span>
+      <span>✉️ info@barakamarket.uz</span>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_lang">Til</h4>
+      <div class="lang-switch footer-lang-switch">
+        <button class="lang-btn active" data-lang="uz">UZ</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <a href="admin.html" class="admin-link" data-i18n="footer_admin">Admin panel</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span id="year"></span> BARAKA MARKET. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></span>
+  </div>
+</footer>
+
+<!-- ===================== CART DRAWER ===================== -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-head">
+    <h3 data-i18n="cart_title">Savat</h3>
+    <button class="icon-btn" id="cartCloseBtn" aria-label="Close">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <p class="cart-empty" id="cartEmpty" data-i18n="cart_empty">Savatingiz bo‘sh</p>
+  <div class="cart-drawer-foot">
+    <div class="cart-total-row">
+      <span data-i18n="cart_total">Jami</span>
+      <strong id="cartTotal">0 so‘m</strong>
+    </div>
+    <button class="btn btn-primary btn-block" id="checkoutBtn" data-i18n="cart_checkout">Buyurtma berish</button>
+  </div>
+</aside>
+
+<!-- ===================== CHECKOUT MODAL ===================== -->
+<div class="modal-overlay" id="checkoutOverlay">
+  <div class="modal checkout-modal">
+    <button class="icon-btn modal-close" id="checkoutCloseBtn" aria-label="Close">✕</button>
+    <h3 data-i18n="checkout_title">Buyurtmani rasmiylashtirish</h3>
+    <form id="checkoutForm">
+      <div class="form-row">
+        <label for="co-name" data-i18n="form_name">Ism</label>
+        <input type="text" id="co-name" required>
+      </div>
+      <div class="form-row">
+        <label for="co-phone" data-i18n="form_phone">Telefon</label>
+        <input type="tel" id="co-phone" placeholder="+998 __ ___ __ __" required>
+      </div>
+      <div class="form-row">
+        <label for="co-address" data-i18n="checkout_address">Manzil</label>
+        <input type="text" id="co-address" required>
+      </div>
+      <div class="checkout-summary" id="checkoutSummary"></div>
+      <button type="submit" class="btn btn-primary btn-block" data-i18n="checkout_confirm">Buyurtmani tasdiqlash</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== TOAST NOTIFICATION ===================== -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — BARAKA MARKET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- ===================== LOGIN SCREEN ===================== -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-brand">
+      <span class="loading-logo-mark">🌾</span>
+      <span class="login-brand-text">BARAKA<em>MARKET</em></span>
+    </div>
+    <p class="login-sub">Admin panel</p>
+    <form id="loginForm" novalidate>
+      <div class="form-row">
+        <label for="li-username">Username</label>
+        <input type="text" id="li-username" autocomplete="username" required>
+      </div>
+      <div class="form-row">
+        <label for="li-password">Password</label>
+        <input type="password" id="li-password" autocomplete="current-password" required>
+      </div>
+      <p class="login-error" id="loginError" hidden>Login yoki parol noto‘g‘ri.</p>
+      <button type="submit" class="btn btn-primary btn-block">Kirish</button>
+    </form>
+    <p class="login-hint">Demo: <code>admin</code> / <code>admin123</code></p>
+    <p class="login-note">⚠️ Bu faqat frontend demo — real xavfsiz autentifikatsiya emas.</p>
+    <a href="index.html" class="login-back">← Do‘konga qaytish</a>
+  </div>
+</div>
+
+<!-- ===================== ADMIN DASHBOARD ===================== -->
+<div class="admin-shell" id="adminShell" hidden>
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="loading-logo-mark">🌾</span>
+      <span class="login-brand-text">BARAKA<em>MARKET</em></span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="sidebar-link active" data-page="dashboard"><span>📊</span>Dashboard</button>
+      <button class="sidebar-link" data-page="products"><span>🛒</span>Products</button>
+      <button class="sidebar-link" data-page="orders"><span>📦</span>Orders</button>
+      <button class="sidebar-link" data-page="categories"><span>🏷️</span>Categories</button>
+      <button class="sidebar-link" data-page="customers"><span>👥</span>Customers</button>
+      <button class="sidebar-link" data-page="settings"><span>⚙️</span>Settings</button>
+    </nav>
+    <button class="sidebar-logout" id="logoutBtn"><span>🚪</span>Log out</button>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+      <h1 id="pageTitle">Dashboard</h1>
+      <div class="topbar-right">
+        <a href="index.html" class="topbar-link" target="_blank">View store ↗</a>
+        <div class="admin-avatar">A</div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+
+      <!-- DASHBOARD PAGE -->
+      <section class="page" id="page-dashboard">
+        <div class="stat-cards">
+          <div class="stat-card">
+            <span class="stat-icon" style="background:#E7EFE3;">🛒</span>
+            <div><strong id="statProducts">0</strong><p>Total Products</p></div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon" style="background:#FBF0D6;">📦</span>
+            <div><strong id="statOrders">0</strong><p>Total Orders</p></div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon" style="background:#F5E1DC;">👥</span>
+            <div><strong id="statCustomers">0</strong><p>Total Customers</p></div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon" style="background:#E3ECF5;">💰</span>
+            <div><strong id="statRevenue">0</strong><p>Total Revenue</p></div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="panel">
+            <div class="panel-head"><h3>Sales overview</h3><span class="panel-sub">Last 7 days</span></div>
+            <div class="bar-chart" id="salesChart"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Recent orders</h3></div>
+            <div id="recentOrders" class="recent-orders"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCTS PAGE -->
+      <section class="page" id="page-products" hidden>
+        <div class="page-toolbar">
+          <input type="text" id="productSearch" class="input-search" placeholder="Search products...">
+          <button class="btn btn-primary" id="addProductBtn">+ Add product</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="productsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ORDERS PAGE -->
+      <section class="page" id="page-orders" hidden>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Order ID</th><th>Customer</th><th>Products</th><th>Total</th><th>Date</th><th>Status</th></tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+        <p class="table-empty" id="ordersEmpty" hidden>No orders yet.</p>
+      </section>
+
+      <!-- CATEGORIES PAGE -->
+      <section class="page" id="page-categories" hidden>
+        <div class="cat-grid" id="categoriesGrid"></div>
+      </section>
+
+      <!-- CUSTOMERS PAGE -->
+      <section class="page" id="page-customers" hidden>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Name</th><th>Phone</th><th>Orders</th><th>Total spent</th></tr>
+            </thead>
+            <tbody id="customersTableBody"></tbody>
+          </table>
+        </div>
+        <p class="table-empty" id="customersEmpty" hidden>No customers yet.</p>
+      </section>
+
+      <!-- SETTINGS PAGE -->
+      <section class="page" id="page-settings" hidden>
+        <div class="panel settings-panel">
+          <h3>Store settings</h3>
+          <div class="form-row"><label>Store name</label><input type="text" value="BARAKA MARKET" disabled></div>
+          <div class="form-row"><label>Contact phone</label><input type="text" value="+998 90 123 45 67" disabled></div>
+          <div class="form-row"><label>Address</label><input type="text" value="Toshkent, Chilonzor tumani, 19-uy" disabled></div>
+          <p class="settings-note">Settings are read-only in this demo.</p>
+          <button class="btn btn-ghost-red" id="resetDataBtn">Reset demo data</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ===================== PRODUCT MODAL ===================== -->
+<div class="modal-overlay" id="productModalOverlay">
+  <div class="modal">
+    <button class="icon-btn modal-close" id="productModalClose">✕</button>
+    <h3 id="productModalTitle">Add product</h3>
+    <form id="productForm">
+      <input type="hidden" id="pf-id">
+      <div class="form-row"><label>Product name (UZ)</label><input type="text" id="pf-nameUz" required></div>
+      <div class="form-row"><label>Product name (EN)</label><input type="text" id="pf-nameEn" required></div>
+      <div class="form-row">
+        <label>Category</label>
+        <select id="pf-category" required></select>
+      </div>
+      <div class="two-col">
+        <div class="form-row"><label>Price (so‘m)</label><input type="number" id="pf-price" min="0" required></div>
+        <div class="form-row"><label>Unit</label>
+          <select id="pf-unit">
+            <option value="kg">kg</option>
+            <option value="dona">dona</option>
+            <option value="litr">litr</option>
+            <option value="qadoq">qadoq</option>
+          </select>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="form-row"><label>Stock quantity</label><input type="number" id="pf-stock" min="0" required></div>
+        <div class="form-row"><label>Image (emoji)</label><input type="text" id="pf-emoji" maxlength="4" value="🛒"></div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="productFormSubmit">Save product</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== CONFIRM DELETE MODAL ===================== -->
+<div class="modal-overlay" id="confirmOverlay">
+  <div class="modal confirm-modal">
+    <h3>Delete product?</h3>
+    <p>This action cannot be undone.</p>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="confirmCancel">Cancel</button>
+      <button class="btn btn-danger" id="confirmDelete">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="adminToast"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>
